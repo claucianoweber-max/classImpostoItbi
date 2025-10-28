@@ -1,0 +1,38 @@
+import javax.swing.JOptionPane;
+
+public class ClassCalculaItbi {
+    public static void main(String[] args) {
+        // Bloco try executa o código, se falhar lança um erro do bloco catch.
+        try {
+            // Entradas dos valores, um Exception caso diferente de número.
+            double vl_Transacao = Double.parseDouble(
+                JOptionPane.showInputDialog("Digite o valor de transação do imóvel:")
+            );
+
+            double vl_Venal = Double.parseDouble(
+                JOptionPane.showInputDialog("Digite o valor venal do imóvel:")
+            );
+
+            double porc_ITBI = Double.parseDouble(
+                JOptionPane.showInputDialog("Valor ITBI:")
+            );
+
+            // Verifica o maior valor entre, valor base do Itbi a ser calculado.
+            double bs_Calculo = Math.max(vl_Transacao, vl_Venal);
+
+            // Calcula o imposto.
+            double imposto = bs_Calculo * (porc_ITBI / 100);
+
+            // Resultado formatado.
+            JOptionPane.showMessageDialog(
+                null,
+                String.format("Base de cálculo: R$ %.2f\nImposto ITBI: R$ %.2f", bs_Calculo, imposto)
+            );
+        
+        // Bloco catch, capturar a exceção se ela ocorrer
+        } catch (NumberFormatException e) {
+            // Mensagem amigável ao usuário em caso de erro de entrada
+            JOptionPane.showMessageDialog(null, "Erro: Certifique-se de digitar apenas números válidos.");
+        }
+    }
+}
